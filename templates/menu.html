@@ -1,14 +1,83 @@
 {% extends "base.html" %}
-
 {% block content %}
-<h2>Our Menu</h2>
 
-<ul>
-    <li>🍕 Pizza – ₹250</li>
-    <li>🍔 Burger – ₹150</li>
-    <li>🥗 Salad – ₹120</li>
-    <li>🍝 Pasta – ₹220</li>
-    <li>🥤 Cold Drink – ₹80</li>
-</ul>
+<h2 class="menu-title">Our Menu</h2>
+<p class="menu-subtitle">Curated dishes prepared with love ❤️</p>
+
+<!-- STARTERS -->
+<section class="menu-section">
+    <h3>🥗 Starters</h3>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h4>Paneer Tikka <span class="veg">VEG</span></h4>
+            <p>Char‑grilled cottage cheese with spices</p>
+            <span class="price">₹220</span>
+        </div>
+
+        <div class="menu-card">
+            <h4>Chicken Wings <span class="non-veg">NON‑VEG</span></h4>
+            <p>Spicy BBQ glazed chicken wings</p>
+            <span class="price">₹320</span>
+        </div>
+    </div>
+</section>
+
+<!-- MAINS -->
+<section class="menu-section">
+    <h3>🍽️ Main Course</h3>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h4>Butter Paneer <span class="veg">VEG</span></h4>
+            <p>Rich tomato gravy with soft paneer</p>
+            <span class="price">₹280</span>
+        </div>
+
+        <div class="menu-card">
+            <h4>Chicken Biryani <span class="non-veg">NON‑VEG</span></h4>
+            <p>Slow cooked basmati rice with spices</p>
+            <span class="price">₹350</span>
+        </div>
+    </div>
+</section>
+
+<!-- DESSERTS -->
+<section class="menu-section">
+    <h3>🍰 Desserts</h3>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h4>Gulab Jamun <span class="veg">VEG</span></h4>
+            <p>Warm milk dumplings with syrup</p>
+            <span class="price">₹120</span>
+        </div>
+
+        <div class="menu-card">
+            <h4>Chocolate Brownie <span class="veg">VEG</span></h4>
+            <p>Served with vanilla ice‑cream</p>
+            <span class="price">₹180</span>
+        </div>
+    </div>
+</section>
+
+<!-- DRINKS -->
+<section class="menu-section">
+    <h3>🥤 Beverages</h3>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h4>Fresh Lime Soda</h4>
+            <p>Sweet / Salt options</p>
+            <span class="price">₹90</span>
+        </div>
+
+        <div class="menu-card">
+            <h4>Cold Coffee</h4>
+            <p>Chilled & creamy</p>
+            <span class="price">₹130</span>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

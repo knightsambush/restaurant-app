@@ -1,39 +1,34 @@
 {% extends "base.html" %}
-
 {% block content %}
 
-<h2>Make a Reservation</h2>
+<h2 class="reserve-title">Make a Reservation</h2>
+<p class="reserve-subtitle">Choose your preferred time & table</p>
 
-<!-- STEP 1: Select Date -->
-<form method="POST">
-    <label for="date">Select Date:</label><br>
-    <input type="date" name="date" id="date" value="{{ date }}" required><br><br>
-
-    <button type="submit">Check Availability</button>
-</form>
-
-<br>
+<!-- DATE CARD -->
+<div class="reserve-card">
+    <form method="POST">
+        <label>Select Date:</label><br>
+        <input type="date" name="date" value="{{ date }}" required><br><br>
+        <button type="submit">Check Availability</button>
+    </form>
+</div>
 
 <!-- STEP 2: No Availability Message -->
 {% if no_availability %}
     <p class="error">
         ❌ No reservations available for this date.<br>
-        Please try another date.
+        Please choose another date.
     </p>
 {% endif %}
 
 <!-- STEP 3: Show Available Slots & Tables -->
 {% if availability and not no_availability %}
-
-    <hr>
-
+<div class="reserve-card">
     <form method="POST">
-
-        <!-- keep selected date -->
         <input type="hidden" name="date" value="{{ date }}">
 
-        <label for="time_slot">Select Time Slot (1 hour):</label><br>
-        <select name="time_slot" id="time_slot" required>
+        <label>Select Time Slot:</label><br>
+        <select name="time_slot" required>
             {% for slot, tables in availability.items() %}
                 {% if tables %}
                     <option value="{{ slot }}">{{ slot }}</option>
@@ -41,8 +36,8 @@
             {% endfor %}
         </select><br><br>
 
-        <label for="table">Select Table:</label><br>
-        <select name="table" id="table" required>
+        <label>Select Table:</label><br>
+        <select name="table" required>
             {% for slot, tables in availability.items() %}
                 {% for table in tables %}
                     <option value="{{ table }}">
@@ -54,12 +49,11 @@
 
         <button type="submit">Confirm Reservation</button>
     </form>
-
+</div>
 {% endif %}
 
-<!-- STEP 4: Success Message -->
 {% if message %}
-    <p class="success">{{ message }}</p>
+<p class="success">{{ message }}</p>
 {% endif %}
 
 {% endblock %}

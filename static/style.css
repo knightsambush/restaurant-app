@@ -123,3 +123,169 @@ ul li {
 hr {
     margin: 15px 0;
 }
+/* ===== MENU PAGE ===== */
+
+.menu-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.menu-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.menu-section {
+    margin-bottom: 35px;
+}
+
+.menu-section h3 {
+    border-left: 5px solid #e74c3c;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.menu-card {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.menu-card h4 {
+    margin-bottom: 6px;
+}
+
+.menu-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.price {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Veg / Non‑Veg Indicators */
+.veg {
+    background: green;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+}
+
+.non-veg {
+    background: #c0392b;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+}
+
+/* ===== FANCY HOVER ANIMATIONS ===== */
+
+/* Smooth transition for menu cards */
+.menu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Lift the card slightly on hover */
+.menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Animate heading and description separately */
+.menu-card h4,
+.menu-card p {
+    transition: transform 0.3s ease;
+}
+
+/* On hover, text moves up slightly */
+.menu-card:hover h4 {
+    transform: translateY(-3px);
+}
+
+.menu-card:hover p {
+    transform: translateY(-2px);
+}
+
+/* Price pop effect */
+.menu-card .price {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.menu-card:hover .price {
+    transform: scale(1.05);
+    color: #e74c3c;
+}
+
+
+/* ===== RESERVATION PAGE ===== */
+
+.reserve-title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.reserve-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Card layout */
+.reserve-card {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover animation */
+.reserve-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* Inputs & dropdowns interaction */
+.reserve-card input,
+.reserve-card select {
+    transition: border 0.3s ease, transform 0.3s ease;
+}
+
+.reserve-card input:focus,
+.reserve-card select:focus {
+    transform: translateY(-2px);
+    border: 1px solid #3498db;
+}
+
+/* Button animation */
+.reserve-card button {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.reserve-card button:hover {
+    transform: translateY(-2px);
+    background-color: #1f7acb;
+}
