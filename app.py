@@ -22,6 +22,7 @@ def home():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = None
+    next_page = request.args.get("next")
 
     if request.method == "POST":
         email = request.form["email"]
@@ -32,7 +33,11 @@ def login():
         if user:
             session["user_id"] = user.id
             session["user_name"] = user.name
+
+            if next_page:
+                return redirect(url_for(next_page))
             return redirect(url_for("dashboard"))
+
         else:
             error = "Invalid email or password"
 
@@ -79,7 +84,7 @@ def dashboard():
 @app.route("/reserve", methods=["GET", "POST"])
 def reserve():
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("login", next="reserve"))
 
     error = None
     success = None
@@ -88,13 +93,10 @@ def reserve():
         date = request.form["date"]
         time_str = request.form["time"]
 
-        # convert string to time object
+        from datetime import datetime, time as t
         selected_time = datetime.strptime(time_str, "%H:%M").time()
 
-        start_time = time(11, 0)   # 11:00 AM
-        end_time = time(20, 0)     # 8:00 PM
-
-        if start_time <= selected_time <= end_time:
+        if t(11, 0) <= selected_time <= t(20, 0):
             reservation = models.Reservation(
                 date=date,
                 time=time_str,
