@@ -12,6 +12,7 @@ class User(db.Model):
 
 class Reservation(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    date = db.Column(db.String(20))
-    time = db.Column(db.String(10))
-    user_id = db.Column(db.Integer)
+    date = db.Column(db.String(20), nullable=False)
+    time_slot = db.Column(db.String(20), nullable=False)
+    table_number = db.Column(db.Integer, nullable=False)
+    user_id = db.Column(db.Integer, nullable=False)

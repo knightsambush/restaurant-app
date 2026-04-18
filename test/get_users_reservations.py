@@ -1,6 +1,10 @@
 import models
 from app import app
 
+# with app.app_context():
+#     models.db.drop_all()
+#     models.db.create_all()
+
 with app.app_context():
     users = models.User.query.all()
     for u in users:

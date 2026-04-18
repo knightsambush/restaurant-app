@@ -1,19 +1,21 @@
 {% extends "base.html" %}
-
 {% block content %}
+
 <h2>My Reservations</h2>
 
 {% if reservations %}
     <ul>
-    {% for r in reservations %}
-        <li>
-            Date: {{ r.date }} |
-            Time: {{ r.time }}
-        </li>
-    {% endfor %}
+        {% for r in reservations %}
+            <li>
+                <strong>Date:</strong> {{ r.date }} <br>
+                <strong>Time:</strong> {{ r.time_slot }} <br>
+                <strong>Table:</strong> Table {{ r.table_number }} (Seats up to 6)
+            </li>
+            <hr>
+        {% endfor %}
     </ul>
 {% else %}
-    <p>No reservations yet.</p>
+    <p>You have no reservations yet.</p>
 {% endif %}
 
 {% endblock %}

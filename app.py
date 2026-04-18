@@ -7,6 +7,14 @@ app.config["SECRET_KEY"] = "secret123"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///restaurant.db"
 from datetime import datetime, time
 
+# Restaurant configuration
+TABLES = [1, 2]  # 6 tables, each seats max 6 people
+
+TIME_SLOTS = [
+    "11:00-12:00",
+    "12:00-13:00",
+    "13:00-14:00"
+]
 
 models.db.init_app(app)
 
@@ -79,29 +87,48 @@ def reserve():
     if "user_id" not in session:
         return redirect(url_for("login", next="reserve"))
 
-    error = None
-    success = None
+    date = request.form.get("date")
+    selected_table = request.form.get("table")
+    selected_slot = request.form.get("time_slot")
 
-    if request.method == "POST":
-        date = request.form["date"]
-        time_str = request.form["time"]
+    availability = {}
+    message = None
+    no_availability = False
 
-        from datetime import datetime, time as t
-        selected_time = datetime.strptime(time_str, "%H:%M").time()
+    if date:
+        booked = models.Reservation.query.filter_by(date=date).all()
+        booked_pairs = {(r.table_number, r.time_slot) for r in booked}
 
-        if t(11, 0) <= selected_time <= t(20, 0):
-            reservation = models.Reservation(
-                date=date,
-                time=time_str,
-                user_id=session["user_id"]
-            )
-            models.db.session.add(reservation)
-            models.db.session.commit()
-            success = "Reservation successful ✅"
-        else:
-            error = "Reservations allowed only between 11 AM and 8 PM"
+        availability = {
+            slot: [
+                table for table in TABLES
+                if (table, slot) not in booked_pairs
+            ]
+            for slot in TIME_SLOTS
+        }
 
-    return render_template("reserve.html", error=error, success=success)
+        # ✅ NEW: check if everything is booked
+        if all(len(tables) == 0 for tables in availability.values()):
+            no_availability = True
+
+    if request.method == "POST" and selected_table and selected_slot:
+        reservation = models.Reservation(
+            date=date,
+            time_slot=selected_slot,
+            table_number=int(selected_table),
+            user_id=session["user_id"]
+        )
+        models.db.session.add(reservation)
+        models.db.session.commit()
+        message = "Reservation confirmed ✅"
+
+    return render_template(
+        "reserve.html",
+        availability=availability,
+        date=date,
+        message=message,
+        no_availability=no_availability
+    )
 
 
 @app.route("/logout")
@@ -133,4 +160,4 @@ def my_reservations():
 if __name__ == "__main__":
     with app.app_context():
         models.db.create_all()
-    app.run()
+    app.run(debug=True)
