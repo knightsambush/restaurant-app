@@ -72,14 +72,7 @@ def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    return f"""
-    <h2>Welcome, {session['user_name']} 👋</h2>
-    
-    <a href="/reserve">Make Reservation</a><br><br>
-    <a href="/my-reservations">My Reservations</a><br><br>
-    <a href="/menu">View Menu</a><br><br>
-    <a href="/logout">Logout</a>
-    """
+    return render_template("dashboard.html")
 
 @app.route("/reserve", methods=["GET", "POST"])
 def reserve():
