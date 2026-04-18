@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Reservations</h2>
+
+{% if reservations %}
+    <ul>
+    {% for r in reservations %}
+        <li>
+            Date: {{ r.date }} |
+            Time: {{ r.time }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No reservations yet.</p>
+{% endif %}
+
+{% endblock %}
